@@ -46,14 +46,18 @@ The receiver prints the original message if authentication succeeds, and stops w
  
 ## Transmitted_Data Format
  
-Encoding: JSON, with each value in base64.
+Encoding: JSON, with each value in standard base64 (`base64.b64encode`, not the URL-safe variant).
  
-Contents:
+The message in `message.txt` is read and written as UTF-8 text.
  
-- Encrypted AES and HMAC keys
-- IV
-- Ciphertext
-- HMAC tag
+Fields:
  
-The HMAC input is the encrypted keys, then the IV, then the ciphertext.
+| Field | Contents |
+|---|---|
+| `encrypted_keys` | AES key (32 bytes) followed by HMAC key (32 bytes), encrypted together with the receiver's RSA public key (OAEP, SHA-256) |
+| `iv` | Random 16-byte AES IV |
+| `ciphertext` | The message encrypted with AES-256-CBC |
+| `tag` | HMAC-SHA256 tag (32 bytes) |
+ 
+The HMAC input is the raw bytes of `encrypted_keys`, then `iv`, then `ciphertext`, concatenated.
  

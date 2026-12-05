@@ -1,0 +1,9 @@
+# RSA key files (private keys must never be committed)
+*.pem
+
+# Simulated network file, regenerated on every run
+Transmitted_Data
+
+# Python cache and virtual environment
+__pycache__/
+.venv/
