@@ -2,12 +2,12 @@
  
 **Authors:** Miranda Rendon, Hope Gomez
  
-A sender and receiver program that exchange an encrypted, authenticated message, written in [Language] with [Crypto Library]. Local files simulate the network.
+A sender and receiver program that exchange an encrypted, authenticated message, written in Python with PyCryptodome. Local files simulate the network.
  
 ## Design
  
 - RSA-2048 key pairs for sender and receiver
-- AES-256-CBC for message encryption (random IV)
+- AES-256-CBC for message encryption (random IV, PKCS#7 padding)
 - RSA-OAEP (SHA-256) to encrypt the AES and HMAC keys
 - HMAC-SHA256 over the encrypted keys, IV and ciphertext (encrypt-then-MAC)
  
@@ -15,33 +15,38 @@ A sender and receiver program that exchange an encrypted, authenticated message,
  
 | File | Purpose |
 |---|---|
-| `keygen.[ext]` | Generates both RSA key pairs |
-| `sender.[ext]` | Encrypts `message.txt` and writes `Transmitted_Data` |
-| `receiver.[ext]` | Verifies and decrypts `Transmitted_Data` |
+| `keygen.py` | Generates both RSA key pairs |
+| `sender.py` | Encrypts `message.txt` and writes `Transmitted_Data` |
+| `receiver.py` | Verifies and decrypts `Transmitted_Data` |
+| `requirements.txt` | Lists `pycryptodome` |
  
 ## Requirements
  
-- [Language and version]
-- [Crypto library and version]
+- Python 3
+- PyCryptodome
  
 ## Setup
  
 ```bash
-[Install or build command]
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
+ 
+On Windows, activate with `.venv\Scripts\activate` and use `python` instead of `python3`.
  
 ## Usage
  
-1. Generate the keys: `[keygen command]`
+1. Generate the keys: `python3 keygen.py`
 2. Write your message in `message.txt`
-3. Run the sender: `[sender command]`
-4. Run the receiver: `[receiver command]`
+3. Run the sender: `python3 sender.py`
+4. Run the receiver: `python3 receiver.py`
  
 The receiver prints the original message if authentication succeeds, and stops with an error if it fails.
  
 ## Transmitted_Data Format
  
-Encoding: [Binary or JSON]
+Encoding: JSON, with each value in base64.
  
 Contents:
  
