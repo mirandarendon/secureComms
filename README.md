@@ -38,7 +38,7 @@ On Windows, activate with `.venv\Scripts\activate` and use `python` instead of `
 ## Usage
  
 1. Generate the keys: `python3 keygen.py`
-2. Write your message in `message.txt`
+2. Write your message in `message.txt` (a sample is included)
 3. Run the sender: `python3 sender.py`
 4. Run the receiver: `python3 receiver.py`
  

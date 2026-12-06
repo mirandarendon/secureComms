@@ -1,0 +1,2 @@
+This is a sample secret message for the CS 4600 secure communication project.
+Replace this text with your own message, then run sender.py.
