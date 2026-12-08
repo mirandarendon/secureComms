@@ -55,9 +55,7 @@ def main():
     with open(RECEIVER_PRIVATE_KEY_FILE, "rb") as f:
         receiver_private_key = RSA.import_key(f.read())
 
-    # Step 3: decrypt both session keys using RSA-OAEP.
-    # The sender used SHA-256 for OAEP, so the receiver must use the same
-    # hash algorithm.
+    # Step 3: decrypt both session keys using RSA-OAEP (SHA-256):
     rsa_cipher = PKCS1_OAEP.new(receiver_private_key, hashAlgo=SHA256)
     decrypted_keys = rsa_cipher.decrypt(encrypted_keys)
 
@@ -78,10 +76,10 @@ def main():
     if not HMAC.compare_digest(tag, expected_tag):
         raise ValueError("Authentication failed: the transmitted data was changed")
 
-    # Step 5: decrypt the ciphertext with AES-256-CBC.
     if len(iv) != IV_SIZE:
         raise ValueError("IV has an unexpected length")
 
+    # Step 5: decrypt the ciphertext with AES-256-CBC.
     aes_cipher = AES.new(aes_key, AES.MODE_CBC, iv)
     padded_message = aes_cipher.decrypt(ciphertext)
 
